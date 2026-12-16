@@ -282,3 +282,8 @@ function escapeHtml(value) {
 }
 
 refreshMap();
+
+// Offline support: cache the app shell so it works on poor or no connections.
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js").catch((err) => console.warn("Offline cache unavailable", err));
+}
