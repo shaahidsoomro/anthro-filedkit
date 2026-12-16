@@ -9,15 +9,22 @@
 <body>
   <header>
     <h1>anthro-fieldkit</h1>
-    <p class="sub">Local-first fieldwork tool. Data stays in this browser.</p>
+    <p class="sub">A free fieldwork notebook for anthropology students. Your notes stay in your browser.</p>
     <nav>
       <button data-tab="notes" class="active">Fieldnotes</button>
-      <button data-tab="map">Ethnographic map</button>
+      <button data-tab="map">Map</button>
+      <button data-tab="how">How it works</button>
       <button data-tab="data">Backup</button>
     </nav>
   </header>
 
   <main>
+    <section id="home" class="intro">
+      <h2>Welcome to your fieldwork notebook</h2>
+      <p>Record fieldnotes, map the people and organizations you work with, and keep backups. Everything stays in this browser unless you export it.</p>
+      <p class="meta">Real names are saved only when the person or organization has agreed to it.</p>
+    </section>
+
     <section id="tab-notes">
       <form id="note-form">
         <textarea id="note-text" rows="4" placeholder="Observation, interview excerpt or reflection" required></textarea>
@@ -25,7 +32,7 @@
           <input id="note-tags" placeholder="Tags, comma separated">
           <select id="note-actor"><option value="">No actor</option></select>
           <button type="button" id="check-ids">Check identifiers</button>
-          <button type="submit">Add note</button>
+          <button type="submit">Save note</button>
         </div>
       </form>
       <div id="id-review" class="review" hidden>
@@ -46,7 +53,7 @@
           <input id="actor-label" placeholder="Pseudonym (auto if empty)">
           <input id="actor-real" placeholder="Real name (only with consent)">
           <label class="check"><input type="checkbox" id="actor-consent"> Consent recorded</label>
-          <button type="submit">Add actor</button>
+          <button type="submit">Add to map</button>
         </div>
       </form>
       <form id="rel-form">
@@ -54,7 +61,7 @@
           <select id="rel-from"></select>
           <input id="rel-type" placeholder="Relationship (e.g. partner, funds)" required>
           <select id="rel-to"></select>
-          <button type="submit">Link</button>
+          <button type="submit">Link them</button>
         </div>
       </form>
       <svg id="map" viewBox="0 0 600 500" role="img" aria-label="Actor network"></svg>
@@ -62,15 +69,31 @@
     </section>
 
     <section id="tab-data" hidden>
-      <p>Export a JSON backup. Real names are removed for actors without recorded consent.</p>
+      <p>Export a backup of your notebook regularly. Real names are removed from the export for anyone without recorded consent.</p>
       <div class="row">
-        <button id="export-btn">Export JSON</button>
-        <label class="file-label">Import JSON <input type="file" id="import-file" accept="application/json"></label>
-        <button id="clear-btn" class="danger">Erase all local data</button>
+        <button id="export-btn">Export backup</button>
+        <label class="file-label">Import backup <input type="file" id="import-file" accept="application/json"></label>
+        <button id="clear-btn" class="danger">Erase this browser's data</button>
       </div>
       <p id="status" class="status"></p>
     </section>
+    <section id="tab-how" hidden>
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><strong>Write a fieldnote</strong> after each observation or interview. Press <em>Check identifiers</em> before saving to find names, emails and phone numbers.</li>
+        <li><strong>Add people and organizations to the map.</strong> Each one gets a code name, such as Actor-KQRT. Add a real name only when consent is recorded.</li>
+        <li><strong>Link them</strong> to show how they relate to each other.</li>
+        <li><strong>Export a backup</strong> regularly. Exports remove real names for anyone without consent.</li>
+      </ol>
+      <p class="meta">The app works offline after your first visit. It does not check your ethics approval. Follow your institution's guidance on consent and data handling.</p>
+    </section>
   </main>
+
+  <footer>
+    <p>anthro-fieldkit is free and open source under the MIT License.
+      <a href="https://github.com/shaahidsoomro/anthro-filedkit">Source code on GitHub</a>.</p>
+    <p class="meta">Your data is stored only in this browser. Nothing is sent to our servers.</p>
+  </footer>
 
   <script src="redact.js"></script>
   <script src="app.js"></script>

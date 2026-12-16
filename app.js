@@ -42,7 +42,7 @@ document.querySelectorAll("nav button").forEach((btn) => {
   btn.addEventListener("click", () => {
     document.querySelectorAll("nav button").forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
-    ["notes", "map", "data"].forEach((name) => {
+    ["notes", "map", "how", "data"].forEach((name) => {
       $(`tab-${name}`).hidden = name !== btn.dataset.tab;
     });
   });
@@ -118,7 +118,7 @@ $("note-form").addEventListener("submit", (e) => {
   e.preventDefault();
   // If the text still contains identifiers, make the student confirm before saving.
   const remaining = redact.findIdentifiers($("note-text").value, knownNamesForCheck());
-  if (remaining.length && !confirm(`${remaining.length} possible identifier(s) remain in this note. Save anyway?`)) {
+  if (remaining.length && !confirm(`This note still has ${remaining.length} possible identifier(s). Save it anyway?`)) {
     return;
   }
   state.notes.push({
@@ -267,7 +267,7 @@ $("import-file").addEventListener("change", async (e) => {
 });
 
 $("clear-btn").addEventListener("click", () => {
-  if (!confirm("Erase all data stored in this browser? This cannot be undone.")) return;
+  if (!confirm("Erase all notes and map data in this browser? You cannot undo this. Export a backup first.")) return;
   Object.assign(state, emptyState());
   save();
   refreshMap();
