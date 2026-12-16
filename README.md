@@ -25,6 +25,13 @@ The check runs entirely in the browser. It can miss identifiers and can flag ord
 
 Planned: optional end-to-end encrypted sync to the user's own Google Drive (opt-in).
 
+## Low bandwidth and offline use
+
+- The whole app is about 18 KB, with no external scripts, fonts or images.
+- A service worker caches the app shell on the first visit, so it opens offline afterwards.
+- The identifier check and all note storage run in the browser and need no network.
+- Not tested on real slow networks yet.
+
 ## Run locally
 
 No build step. Open `index.html` in a browser, or serve the folder:
