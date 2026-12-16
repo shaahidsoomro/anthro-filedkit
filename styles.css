@@ -1,0 +1,50 @@
+:root {
+  --navy: #1b2a41;
+  --gold: #c9a227;
+  --paper: #faf8f3;
+  --muted: #5b6573;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--paper);
+  color: var(--navy);
+}
+header { background: var(--navy); color: #fff; padding: 1.25rem 1.5rem; }
+header h1 { margin: 0; font-size: 1.4rem; color: var(--gold); }
+header .sub { margin: .25rem 0 .75rem; color: #d6dbe3; font-size: .9rem; }
+nav { display: flex; gap: .5rem; flex-wrap: wrap; }
+nav button {
+  background: transparent; color: #fff; border: 1px solid var(--gold);
+  padding: .4rem .8rem; border-radius: 4px; cursor: pointer;
+}
+nav button.active { background: var(--gold); color: var(--navy); }
+main { padding: 1.5rem; max-width: 960px; margin: 0 auto; }
+textarea, input, select {
+  width: 100%; padding: .5rem; border: 1px solid #c9ced6; border-radius: 4px;
+  font: inherit; background: #fff;
+}
+.row { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; margin: .5rem 0; }
+.row > * { flex: 1 1 160px; }
+button {
+  padding: .5rem 1rem; background: var(--navy); color: #fff; border: 0;
+  border-radius: 4px; cursor: pointer; font: inherit;
+}
+button.danger { background: #8b1e1e; }
+.check { flex: 0 0 auto !important; display: flex; align-items: center; gap: .3rem; }
+.check input { width: auto; }
+.list { list-style: none; padding: 0; }
+.list li {
+  background: #fff; border-left: 4px solid var(--gold);
+  padding: .75rem 1rem; margin: .5rem 0; border-radius: 4px;
+}
+.meta { color: var(--muted); font-size: .85rem; }
+.tag {
+  display: inline-block; background: #efe6c8; padding: .1rem .4rem;
+  border-radius: 3px; font-size: .8rem; margin-right: .25rem;
+}
+#map { width: 100%; height: auto; background: #fff; border: 1px solid #dde1e7; border-radius: 4px; margin-top: 1rem; }
+.file-label { display: inline-block; padding: .5rem 1rem; background: var(--navy); color: #fff; border-radius: 4px; cursor: pointer; }
+.file-label input { display: none; }
+.status { color: var(--muted); }

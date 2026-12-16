@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>anthro-fieldkit</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>anthro-fieldkit</h1>
+    <p class="sub">Local-first fieldwork tool. Data stays in this browser.</p>
+    <nav>
+      <button data-tab="notes" class="active">Fieldnotes</button>
+      <button data-tab="map">Ethnographic map</button>
+      <button data-tab="data">Backup</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="tab-notes">
+      <form id="note-form">
+        <textarea id="note-text" rows="4" placeholder="Observation, interview excerpt or reflection" required></textarea>
+        <div class="row">
+          <input id="note-tags" placeholder="Tags, comma separated">
+          <select id="note-actor"><option value="">No actor</option></select>
+          <button type="submit">Add note</button>
+        </div>
+      </form>
+      <input id="note-search" placeholder="Search notes or tags">
+      <ul id="note-list" class="list"></ul>
+    </section>
+
+    <section id="tab-map" hidden>
+      <form id="actor-form">
+        <div class="row">
+          <input id="actor-label" placeholder="Pseudonym (auto if empty)">
+          <input id="actor-real" placeholder="Real name (only with consent)">
+          <label class="check"><input type="checkbox" id="actor-consent"> Consent recorded</label>
+          <button type="submit">Add actor</button>
+        </div>
+      </form>
+      <form id="rel-form">
+        <div class="row">
+          <select id="rel-from"></select>
+          <input id="rel-type" placeholder="Relationship (e.g. partner, funds)" required>
+          <select id="rel-to"></select>
+          <button type="submit">Link</button>
+        </div>
+      </form>
+      <svg id="map" viewBox="0 0 600 500" role="img" aria-label="Actor network"></svg>
+      <ul id="actor-list" class="list"></ul>
+    </section>
+
+    <section id="tab-data" hidden>
+      <p>Export a JSON backup. Real names are removed for actors without recorded consent.</p>
+      <div class="row">
+        <button id="export-btn">Export JSON</button>
+        <label class="file-label">Import JSON <input type="file" id="import-file" accept="application/json"></label>
+        <button id="clear-btn" class="danger">Erase all local data</button>
+      </div>
+      <p id="status" class="status"></p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
