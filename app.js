@@ -80,8 +80,47 @@ function renderNotes() {
     : `<li class="meta">No notes yet.</li>`;
 }
 
+// ---------- Identifier check (on-device, human-reviewed) ----------
+let pendingFindings = [];
+
+function knownNamesForCheck() {
+  return state.actors.map((a) => ({ realName: a.consent ? a.realName : "", label: a.label }));
+}
+
+function showFindings() {
+  const text = $("note-text").value;
+  pendingFindings = redact.findIdentifiers(text, knownNamesForCheck());
+  $("id-review").hidden = false;
+  $("id-list").innerHTML = pendingFindings.length
+    ? pendingFindings.map((f) => `<li>
+        <label class="check"><input type="checkbox" data-finding="${f.id}" checked>
+        "<strong>${escapeHtml(f.match)}</strong>" (${escapeHtml(f.kind)}) → <code>${escapeHtml(f.suggestion)}</code></label>
+      </li>`).join("")
+    : `<li class="meta">No identifiers found. Still check the text yourself before saving.</li>`;
+}
+
+$("check-ids").addEventListener("click", showFindings);
+
+$("apply-ids").addEventListener("click", () => {
+  const chosen = [...$("id-list").querySelectorAll("input[data-finding]:checked")]
+    .map((el) => pendingFindings.find((f) => String(f.id) === el.dataset.finding));
+  $("note-text").value = redact.applyRedactions($("note-text").value, chosen.filter(Boolean));
+  pendingFindings = [];
+  $("id-review").hidden = true;
+});
+
+$("dismiss-ids").addEventListener("click", () => {
+  pendingFindings = [];
+  $("id-review").hidden = true;
+});
+
 $("note-form").addEventListener("submit", (e) => {
   e.preventDefault();
+  // If the text still contains identifiers, make the student confirm before saving.
+  const remaining = redact.findIdentifiers($("note-text").value, knownNamesForCheck());
+  if (remaining.length && !confirm(`${remaining.length} possible identifier(s) remain in this note. Save anyway?`)) {
+    return;
+  }
   state.notes.push({
     id: uid(),
     created: new Date().toISOString(),

@@ -10,6 +10,12 @@ An open-source, browser-based fieldwork tool for anthropology students. It is bu
 - **Local-first storage:** all data stays in your browser (localStorage). Nothing is sent to a server.
 - **Export / import:** JSON backup of your project.
 
+## Identifier check
+
+Before saving a note, press **Check identifiers**. The tool flags likely identifiers (emails, phone numbers, websites, organization names, possible personal names and stored real names). Each one is shown with a suggested replacement. Nothing changes until you tick the ones to apply. Saving a note that still contains identifiers asks you to confirm.
+
+The check runs entirely in the browser. It can miss identifiers and can flag ordinary text, so always read the note yourself.
+
 ## Privacy principles
 
 1. Data stays in the browser by default.

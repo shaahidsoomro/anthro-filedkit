@@ -24,9 +24,18 @@
         <div class="row">
           <input id="note-tags" placeholder="Tags, comma separated">
           <select id="note-actor"><option value="">No actor</option></select>
+          <button type="button" id="check-ids">Check identifiers</button>
           <button type="submit">Add note</button>
         </div>
       </form>
+      <div id="id-review" class="review" hidden>
+        <p class="meta">Review each suggestion. Nothing changes until you apply.</p>
+        <ul id="id-list" class="list"></ul>
+        <div class="row">
+          <button type="button" id="apply-ids">Apply selected</button>
+          <button type="button" id="dismiss-ids" class="danger">Dismiss</button>
+        </div>
+      </div>
       <input id="note-search" placeholder="Search notes or tags">
       <ul id="note-list" class="list"></ul>
     </section>
@@ -63,6 +72,7 @@
     </section>
   </main>
 
+  <script src="redact.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
