@@ -77,7 +77,7 @@ function renderNotes() {
           <button class="danger" data-delete-note="${n.id}">Delete</button>
         </li>`;
       }).join("")
-    : `<li class="meta">No notes yet.</li>`;
+    : `<li class="meta">Your notebook is empty. Write your first fieldnote above.</li>`;
 }
 
 // ---------- Identifier check (on-device, human-reviewed) ----------
@@ -186,14 +186,14 @@ function renderMap() {
     .map((l) => {
       const a = pos[l.from], b = pos[l.to];
       const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
-      return `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="#c9a227" stroke-width="2"/>
-        <text x="${mx}" y="${my}" font-size="11" fill="#5b6573" text-anchor="middle">${escapeHtml(l.type)}</text>`;
+      return `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="#c7a233" stroke-width="2"/>
+        <text x="${mx}" y="${my}" font-size="11" fill="#726a57" text-anchor="middle">${escapeHtml(l.type)}</text>`;
     }).join("");
 
   const nodes = state.actors.map((a) => {
     const p = pos[a.id];
-    return `<circle cx="${p.x}" cy="${p.y}" r="22" fill="#1b2a41"/>
-      <text x="${p.x}" y="${p.y + 40}" font-size="12" fill="#1b2a41" text-anchor="middle">${escapeHtml(displayName(a))}</text>`;
+    return `<circle cx="${p.x}" cy="${p.y}" r="22" fill="#15233c"/>
+      <text x="${p.x}" y="${p.y + 40}" font-size="12" fill="#15233c" text-anchor="middle">${escapeHtml(displayName(a))}</text>`;
   }).join("");
 
   svg.innerHTML = lines + nodes;
@@ -202,7 +202,7 @@ function renderMap() {
     <li><strong>${escapeHtml(displayName(a))}</strong>
       <span class="meta"> · consent ${a.consent ? "recorded" : "not recorded"}</span>
       <button class="danger" data-delete-actor="${a.id}">Remove</button></li>`).join("");
-  $("actor-list").innerHTML = actorOptions || `<li class="meta">No actors yet.</li>`;
+  $("actor-list").innerHTML = actorOptions || `<li class="meta">No one on the map yet. Add a person or organization above.</li>`;
 }
 
 function refreshMap() {
